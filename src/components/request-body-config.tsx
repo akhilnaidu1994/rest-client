@@ -12,7 +12,10 @@ interface RequestBodyConfigProps {
   onBodyChange: (body: RequestBody) => void;
 }
 
-export function RequestBodyConfig({ body, onBodyChange }: RequestBodyConfigProps) {
+export function RequestBodyConfig({
+  body,
+  onBodyChange,
+}: RequestBodyConfigProps) {
   const [formData, setFormData] = useState<KeyValuePair[]>(
     body?.formData || [{ id: "1", key: "", value: "", enabled: true }]
   );
@@ -24,7 +27,10 @@ export function RequestBodyConfig({ body, onBodyChange }: RequestBodyConfigProps
       ...currentBody,
       type: type as RequestBody["type"],
       content: type === "none" ? "" : currentBody.content,
-      formData: type === "form-data" || type === "x-www-form-urlencoded" ? formData : undefined,
+      formData:
+        type === "form-data" || type === "x-www-form-urlencoded"
+          ? formData
+          : undefined,
     });
   };
 
@@ -59,7 +65,11 @@ export function RequestBodyConfig({ body, onBodyChange }: RequestBodyConfigProps
     });
   };
 
-  const updateFormDataField = (id: string, field: keyof KeyValuePair, value: string | boolean) => {
+  const updateFormDataField = (
+    id: string,
+    field: keyof KeyValuePair,
+    value: string | boolean
+  ) => {
     const updatedFormData = formData.map((item) =>
       item.id === id ? { ...item, [field]: value } : item
     );
@@ -222,7 +232,8 @@ export function RequestBodyConfig({ body, onBodyChange }: RequestBodyConfigProps
             className="font-mono min-h-[200px]"
           />
           <div className="text-xs text-muted-foreground">
-            Raw content will be sent as-is. Make sure to set the appropriate Content-Type header.
+            Raw content will be sent as-is. Make sure to set the appropriate
+            Content-Type header.
           </div>
         </TabsContent>
       </Tabs>

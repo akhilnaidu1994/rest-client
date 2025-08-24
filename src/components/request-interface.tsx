@@ -116,13 +116,13 @@ export function RequestInterface() {
 
   const addPresetHeader = (key: string, value: string) => {
     // Check if header already exists
-    const existingHeader = headers.find(h => h.key === key && h.key !== "");
+    const existingHeader = headers.find((h) => h.key === key && h.key !== "");
     if (existingHeader) {
       // Update existing header
       updateHeader(existingHeader.id, "value", value);
     } else {
       // Find first empty header or add new one
-      const emptyHeader = headers.find(h => h.key === "");
+      const emptyHeader = headers.find((h) => h.key === "");
       if (emptyHeader) {
         updateHeader(emptyHeader.id, "key", key);
         updateHeader(emptyHeader.id, "value", value);

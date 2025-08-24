@@ -1,10 +1,10 @@
-"use client"
+"use client";
 
-import { useTheme } from "@/contexts/theme-provider"
-import { Toaster as Sonner } from "sonner"
+import { useTheme } from "@/contexts/theme-provider";
+import { Toaster as Sonner } from "sonner";
 
 const Toaster = ({ ...props }: React.ComponentProps<typeof Sonner>) => {
-  const { theme } = useTheme()
+  const { theme } = useTheme();
 
   return (
     <Sonner
@@ -19,7 +19,7 @@ const Toaster = ({ ...props }: React.ComponentProps<typeof Sonner>) => {
       }
       {...props}
     />
-  )
-}
+  );
+};
 
-export { Toaster }
+export { Toaster };

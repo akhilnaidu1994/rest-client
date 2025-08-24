@@ -28,7 +28,10 @@ interface SaveRequestDialogProps {
   children?: React.ReactNode;
 }
 
-export function SaveRequestDialog({ request, children }: SaveRequestDialogProps) {
+export function SaveRequestDialog({
+  request,
+  children,
+}: SaveRequestDialogProps) {
   const { collections, createCollection, createRequest } = useApp();
   const [isOpen, setIsOpen] = useState(false);
   const [requestName, setRequestName] = useState("");
@@ -46,15 +49,14 @@ export function SaveRequestDialog({ request, children }: SaveRequestDialogProps)
 
     // Create new collection if needed
     if (isCreatingNewCollection && newCollectionName.trim()) {
-      createCollection(newCollectionName.trim());
-      // Get the newly created collection's ID (it would be the last one)
-      collectionId = Date.now().toString();
+      const newCollection = createCollection(newCollectionName.trim());
+      collectionId = newCollection.id;
     }
 
     if (!collectionId && collections.length === 0) {
       // Create a default collection if none exist
-      createCollection("My Requests");
-      collectionId = Date.now().toString();
+      const defaultCollection = createCollection("My Requests");
+      collectionId = defaultCollection.id;
     }
 
     if (!collectionId && collections.length > 0) {
@@ -87,9 +89,7 @@ export function SaveRequestDialog({ request, children }: SaveRequestDialogProps)
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogTrigger asChild>
-        {children || defaultTrigger}
-      </DialogTrigger>
+      <DialogTrigger asChild>{children || defaultTrigger}</DialogTrigger>
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
           <DialogTitle>Save Request</DialogTitle>
@@ -143,14 +143,18 @@ export function SaveRequestDialog({ request, children }: SaveRequestDialogProps)
             <div className="space-y-2">
               <Label htmlFor="collection-select">Select Collection</Label>
               {collections.length > 0 ? (
-                <Select value={selectedCollectionId} onValueChange={setSelectedCollectionId}>
+                <Select
+                  value={selectedCollectionId}
+                  onValueChange={setSelectedCollectionId}
+                >
                   <SelectTrigger>
                     <SelectValue placeholder="Choose a collection" />
                   </SelectTrigger>
                   <SelectContent>
                     {collections.map((collection) => (
                       <SelectItem key={collection.id} value={collection.id}>
-                        {collection.name} ({collection.requests.length} requests)
+                        {collection.name} ({collection.requests.length}{" "}
+                        requests)
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -171,7 +175,9 @@ export function SaveRequestDialog({ request, children }: SaveRequestDialogProps)
             onClick={handleSave}
             disabled={
               !requestName.trim() ||
-              (!isCreatingNewCollection && !selectedCollectionId && collections.length > 0) ||
+              (!isCreatingNewCollection &&
+                !selectedCollectionId &&
+                collections.length > 0) ||
               (isCreatingNewCollection && !newCollectionName.trim())
             }
           >

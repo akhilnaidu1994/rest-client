@@ -83,7 +83,8 @@ export function AuthConfiguration({ auth, onAuthChange }: AuthConfigProps) {
               </Button>
             </div>
             <div className="text-xs text-muted-foreground">
-              The token will be sent in the Authorization header as "Bearer {"{token}"}"
+              The token will be sent in the Authorization header as "Bearer{" "}
+              {"{token}"}"
             </div>
           </div>
         </TabsContent>
@@ -107,7 +108,9 @@ export function AuthConfiguration({ auth, onAuthChange }: AuthConfigProps) {
                   type={showPassword ? "text" : "password"}
                   placeholder="Enter password"
                   value={currentAuth.password || ""}
-                  onChange={(e) => handleFieldChange("password", e.target.value)}
+                  onChange={(e) =>
+                    handleFieldChange("password", e.target.value)
+                  }
                   className="pr-10"
                 />
                 <Button
@@ -129,7 +132,8 @@ export function AuthConfiguration({ auth, onAuthChange }: AuthConfigProps) {
               </div>
             </div>
             <div className="text-xs text-muted-foreground">
-              Basic authentication will encode your credentials in Base64 and send them in the Authorization header.
+              Basic authentication will encode your credentials in Base64 and
+              send them in the Authorization header.
             </div>
           </div>
         </TabsContent>
@@ -169,7 +173,9 @@ export function AuthConfiguration({ auth, onAuthChange }: AuthConfigProps) {
               <Label htmlFor="api-key-location">Add to</Label>
               <Select
                 value={currentAuth.apiKeyLocation || "header"}
-                onValueChange={(value) => handleFieldChange("apiKeyLocation", value)}
+                onValueChange={(value) =>
+                  handleFieldChange("apiKeyLocation", value)
+                }
               >
                 <SelectTrigger>
                   <SelectValue placeholder="Select location" />
@@ -181,7 +187,11 @@ export function AuthConfiguration({ auth, onAuthChange }: AuthConfigProps) {
               </Select>
             </div>
             <div className="text-xs text-muted-foreground">
-              The API key will be added as a {currentAuth.apiKeyLocation === "query" ? "query parameter" : "header"} with the name "api-key".
+              The API key will be added as a{" "}
+              {currentAuth.apiKeyLocation === "query"
+                ? "query parameter"
+                : "header"}{" "}
+              with the name "api-key".
             </div>
           </div>
         </TabsContent>

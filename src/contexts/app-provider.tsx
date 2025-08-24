@@ -224,13 +224,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [state.collections]);
 
   // Collection actions
-  const createCollection = (name: string) => {
+  const createCollection = (name: string): Collection => {
     const newCollection: Collection = {
       id: Date.now().toString(),
       name,
       requests: [],
     };
     dispatch({ type: "ADD_COLLECTION", payload: newCollection });
+    return newCollection;
   };
 
   const deleteCollection = (id: string) => {
@@ -313,7 +314,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
             break;
           case "basic":
             if (request.auth.username && request.auth.password) {
-              const credentials = btoa(`${request.auth.username}:${request.auth.password}`);
+              const credentials = btoa(
+                `${request.auth.username}:${request.auth.password}`
+              );
               headers["Authorization"] = `Basic ${credentials}`;
             }
             break;
@@ -427,7 +430,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
       };
 
       setCurrentResponse(errorResponse);
-      toast.error(`Request failed: ${error instanceof Error ? error.message : "Unknown error"}`);
+      toast.error(
+        `Request failed: ${
+          error instanceof Error ? error.message : "Unknown error"
+        }`
+      );
     } finally {
       setIsLoading(false);
     }

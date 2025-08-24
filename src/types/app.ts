@@ -55,7 +55,7 @@ export interface AppState {
 
 export interface AppContextType extends AppState {
   // Collection actions
-  createCollection: (name: string) => void;
+  createCollection: (name: string) => Collection;
   deleteCollection: (id: string) => void;
   updateCollection: (id: string, updates: Partial<Collection>) => void;
   

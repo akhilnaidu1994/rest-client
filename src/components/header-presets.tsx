@@ -19,7 +19,11 @@ const COMMON_HEADERS = [
     headers: [
       { key: "Content-Type", value: "application/json", label: "JSON" },
       { key: "Content-Type", value: "application/xml", label: "XML" },
-      { key: "Content-Type", value: "application/x-www-form-urlencoded", label: "Form URL Encoded" },
+      {
+        key: "Content-Type",
+        value: "application/x-www-form-urlencoded",
+        label: "Form URL Encoded",
+      },
       { key: "Content-Type", value: "multipart/form-data", label: "Form Data" },
       { key: "Content-Type", value: "text/plain", label: "Text" },
       { key: "Content-Type", value: "text/html", label: "HTML" },
@@ -49,7 +53,11 @@ const COMMON_HEADERS = [
       { key: "User-Agent", value: "REST-Client/1.0", label: "User Agent" },
       { key: "Cache-Control", value: "no-cache", label: "No Cache" },
       { key: "Cache-Control", value: "max-age=3600", label: "Cache 1 hour" },
-      { key: "X-Requested-With", value: "XMLHttpRequest", label: "AJAX Request" },
+      {
+        key: "X-Requested-With",
+        value: "XMLHttpRequest",
+        label: "AJAX Request",
+      },
       { key: "Origin", value: "https://example.com", label: "Origin" },
       { key: "Referer", value: "https://example.com", label: "Referer" },
     ],
@@ -57,9 +65,21 @@ const COMMON_HEADERS = [
   {
     category: "CORS",
     headers: [
-      { key: "Access-Control-Allow-Origin", value: "*", label: "Allow All Origins" },
-      { key: "Access-Control-Allow-Methods", value: "GET, POST, PUT, DELETE", label: "Allow Methods" },
-      { key: "Access-Control-Allow-Headers", value: "Content-Type, Authorization", label: "Allow Headers" },
+      {
+        key: "Access-Control-Allow-Origin",
+        value: "*",
+        label: "Allow All Origins",
+      },
+      {
+        key: "Access-Control-Allow-Methods",
+        value: "GET, POST, PUT, DELETE",
+        label: "Allow Methods",
+      },
+      {
+        key: "Access-Control-Allow-Headers",
+        value: "Content-Type, Authorization",
+        label: "Allow Headers",
+      },
     ],
   },
 ];
@@ -91,7 +111,9 @@ export function HeaderPresets({ onAddHeader }: HeaderPresetsProps) {
                 </div>
               </DropdownMenuItem>
             ))}
-            {categoryIndex < COMMON_HEADERS.length - 1 && <DropdownMenuSeparator />}
+            {categoryIndex < COMMON_HEADERS.length - 1 && (
+              <DropdownMenuSeparator />
+            )}
           </div>
         ))}
       </DropdownMenuContent>

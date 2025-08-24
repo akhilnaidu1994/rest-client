@@ -19,7 +19,6 @@ import {
   Plus,
   Folder,
   FolderOpen,
-  MoreHorizontal,
   Edit,
   Trash2,
   ChevronRight,
@@ -38,8 +37,13 @@ const HTTP_METHOD_COLORS: Record<string, string> = {
 };
 
 export function CollectionsSidebar() {
-  const { collections, createCollection, deleteCollection, setCurrentRequest } =
-    useApp();
+  const {
+    collections,
+    createCollection,
+    deleteCollection,
+    deleteRequest,
+    setCurrentRequest,
+  } = useApp();
   const [openCollections, setOpenCollections] = useState<Set<string>>(
     new Set()
   );
@@ -155,9 +159,12 @@ export function CollectionsSidebar() {
                       variant="ghost"
                       size="sm"
                       className="opacity-0 group-hover:opacity-100 transition-opacity"
-                      onClick={() => deleteCollection(collection.id)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        deleteCollection(collection.id);
+                      }}
                     >
-                      <MoreHorizontal className="w-4 h-4" />
+                      <Trash2 className="w-4 h-4" />
                     </Button>
                   </div>
 
@@ -183,10 +190,24 @@ export function CollectionsSidebar() {
                           </div>
                         </div>
                         <div className="opacity-0 group-hover:opacity-100 transition-opacity flex gap-1">
-                          <Button variant="ghost" size="sm">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleRequestClick(request);
+                            }}
+                          >
                             <Edit className="w-3 h-3" />
                           </Button>
-                          <Button variant="ghost" size="sm">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              deleteRequest(request.id);
+                            }}
+                          >
                             <Trash2 className="w-3 h-3" />
                           </Button>
                         </div>
